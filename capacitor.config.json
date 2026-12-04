@@ -1,0 +1,6 @@
+{
+  "appId": "hr.lajtman.toolbox",
+  "appName": "Toolbox",
+  "webDir": "www",
+  "android": { "backgroundColor": "#f7f9fc" }
+}

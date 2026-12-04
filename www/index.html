@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f9fc">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Tolerancije i navoji za proizvodnju i kontrolu: ISO 286, ISO 2768, ISO 13920.">
+<title>Toolbox</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+/* Material 3 (Android), svijetla tema. Boje: primarna plava, provrt plavo, osovina narančasto. */
+:root{color-scheme:light;
+  --bg:#f7f9fc;--sf:#fff;--sc:#eef2f8;--sch:#e3e9f3;--ink:#1a1c1e;--mu:#5d6470;--ol:#c4c8d0;--olv:#e1e4ea;
+  --pr:#0b57d0;--pc:#d8e5ff;--opc:#0a2a66;
+  --h:#0b57d0;--hb:#e6eeff;--s:#b4500a;--sb:#fff0e3;
+  --ok:#146c2e;--okb:#dcf5e3;--bad:#b3261e;--badb:#fde4e1}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(12px + env(safe-area-inset-top)) 18px 8px;display:flex;align-items:center;gap:12px}
+header .lg{width:36px;height:36px;border-radius:12px;background:var(--pr);display:grid;place-items:center}
+header h1{font-size:22px;line-height:1.1;margin:0;font-weight:500}
+header small{display:block;font-size:13px;color:var(--mu)}
+main{max-width:720px;margin:0 auto;padding:4px 14px calc(96px + env(safe-area-inset-bottom))}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--sc);display:flex;justify-content:center;padding:10px 4px calc(14px + env(safe-area-inset-bottom))}
+nav button{flex:1;max-width:120px;border:0;background:none;color:var(--mu);font:500 12px/1 Roboto,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;padding:0}
+nav button i{width:60px;height:32px;border-radius:16px;display:grid;place-items:center;transition:background .2s}
+nav button svg{width:22px;height:22px}
+nav button.on{color:var(--ink);font-weight:700}
+nav button.on i{background:var(--pc);color:var(--opc)}
+.card{background:var(--sf);border-radius:24px;padding:16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(16,24,40,.06)}
+.card h2{font-size:16px;font-weight:600;margin:0 0 10px}
+.lbl{font-size:13px;color:var(--mu);font-weight:500;margin:0 0 6px;display:block}
+.fld{display:block;width:100%;font:500 22px/1 Roboto,system-ui,sans-serif;color:var(--ink);background:var(--sf);border:1.5px solid var(--ol);border-radius:14px;padding:0 14px;height:58px}
+.fld:focus{outline:none;border-color:var(--pr);box-shadow:0 0 0 1px var(--pr)}
+.fld.sm{height:48px;font-size:18px}
+select.fld{font-size:18px;appearance:none;background:var(--sf) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235d6470' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 16px center;padding-right:38px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:1px solid var(--ol);background:var(--sf);color:var(--ink);font:500 15px Roboto,system-ui,sans-serif;height:38px;padding:0 14px;border-radius:10px;cursor:pointer}
+.chip.on{background:var(--pc);border-color:var(--pc);color:var(--opc)}
+.seg{display:flex;border:1px solid var(--ol);border-radius:22px;overflow:hidden;margin-bottom:14px}
+.seg button{flex:1;border:0;border-left:1px solid var(--ol);background:var(--sf);font:500 14px Roboto,system-ui,sans-serif;color:var(--ink);height:44px;padding:0 6px;cursor:pointer}
+.seg button:first-child{border-left:0}
+.seg button.on{background:var(--pc);color:var(--opc);font-weight:600}
+.seg button.on::before{content:"✓ "}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:12px}
+.rc{border-radius:24px;padding:16px;background:var(--sf);border:2px solid transparent;box-shadow:0 1px 2px rgba(16,24,40,.06)}
+.rc.hole{background:var(--hb)}.rc.shaft{background:var(--sb)}
+.rc.ok{border-color:var(--ok)}.rc.bad{border-color:var(--bad)}
+.rch{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.kind{font-size:13px;font-weight:600;letter-spacing:.2px}
+.hole .kind{color:var(--h)}.shaft .kind{color:var(--s)}
+.tonal{border:0;font:600 14px Roboto,system-ui,sans-serif;height:36px;padding:0 14px;border-radius:18px;cursor:pointer;background:rgba(255,255,255,.75);color:var(--ink)}
+.big{display:flex;align-items:center;gap:8px;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.big .nom{font-size:40px;font-weight:500;line-height:1}
+.big .cls{font-size:22px;font-weight:600;align-self:flex-start;margin-top:2px}
+.big .stk{display:flex;flex-direction:column;font-size:19px;font-weight:600;line-height:1.15}
+.lim{font-size:15px;color:var(--mu);font-variant-numeric:tabular-nums}
+.lim b{color:var(--ink);font-weight:600}
+.meas{display:flex;align-items:center;gap:10px;margin-top:12px}
+.meas span{font-size:13px;color:var(--mu);font-weight:500;white-space:nowrap}
+.meas .fld{height:46px;font-size:18px;background:rgba(255,255,255,.85)}
+.vd{font-weight:700;font-size:15px;margin-top:8px;display:none}
+.vd.ok{display:block;color:var(--ok)}.vd.bad{display:block;color:var(--bad)}
+.vd small{font-weight:500;color:var(--mu);display:block}
+.chg{margin-top:10px;padding-top:10px;border-top:1px solid rgba(0,0,0,.08)}
+.chg .chips{margin-top:0}
+.chg .chip{height:34px;font-size:14px;padding:0 11px}
+.fit{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px}
+.tag{display:inline-block;padding:4px 12px;border-radius:8px;font-weight:600;font-size:14px}
+.tag.zazor{background:#dbeafe;color:#1e40af}.tag.preklop{background:#fde68a;color:#78350f}.tag.prijelaz{background:#ede0ff;color:#5b21b6}
+.hero{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.hero b{font-size:40px;font-weight:500;line-height:1.1}
+.hero span{color:var(--mu);font-size:15px}
+.err{color:var(--bad);font-weight:600}
+.note{font-size:13px;color:var(--mu);margin:10px 0 0}
+details{background:var(--sf);border-radius:24px;margin-bottom:12px;box-shadow:0 1px 2px rgba(16,24,40,.06)}
+summary{list-style:none;cursor:pointer;padding:16px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--mu);border-bottom:2px solid var(--mu);transform:rotate(45deg);transition:transform .2s;margin-right:4px}
+details[open] summary::after{transform:rotate(-135deg)}
+details .in{padding:0 16px 16px}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 6px;border-bottom:1px solid var(--olv);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mu);font-size:12px;font-weight:600}
+tr.hl td{background:var(--pc);color:var(--opc);font-weight:700}
+.scroll{overflow-x:auto}
+.kvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.kv{background:var(--sc);border-radius:14px;padding:10px 12px}
+.kv span{display:block;font-size:12px;color:var(--mu);font-weight:500}
+.kv b{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.rec{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:10px 4px;border-bottom:1px solid var(--olv);cursor:pointer;font:inherit;color:inherit}
+.rec:last-child{border-bottom:0}
+.rec b{min-width:76px;font-size:17px;color:var(--pr)}
+.rec span{font-size:14px;color:var(--mu)}
+.rec span em{font-style:normal;color:var(--ink);font-weight:600}
+.tab{display:none}.tab.on{display:block}
+.sk{width:100%;height:auto;display:block;margin-top:6px}
+.sk .pt{fill:#e9eef6;stroke:#44474e;stroke-width:1.5}
+.sk .ex{stroke:#8a909a;stroke-width:1}
+.sk .cl{stroke:#8a909a;stroke-width:1;stroke-dasharray:10 3 2 3}
+.sk .dm{stroke:#0b57d0;stroke-width:1.3;marker-start:url(#ar);marker-end:url(#ar);fill:none}
+.sk .tx{font:600 14px Roboto,system-ui,sans-serif;fill:#1a1c1e}
+.sk .tb{font:700 15px Roboto,system-ui,sans-serif;fill:#0b57d0}
+.sk .ts{font:500 11px Roboto,system-ui,sans-serif;fill:#5d6470}
+.sk .th{font:700 13px Roboto,system-ui,sans-serif;fill:#0b57d0}
+.sk .tsh{font:700 13px Roboto,system-ui,sans-serif;fill:#b4500a}
+.sk .wd{fill:#44474e}
+.list .it{display:flex;justify-content:space-between;gap:10px;padding:10px 2px;border-bottom:1px solid var(--olv)}
+.list .it:last-child{border-bottom:0}
+.list .it span{color:var(--mu);font-size:14px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <marker id="ar" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1.5 L10,5 L0,8.5 z" fill="#0b57d0"/></marker>
+  <pattern id="ht" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#dfe7f5"/><line x1="0" y1="0" x2="0" y2="8" stroke="#0b57d0" stroke-width="1.2" opacity=".55"/></pattern>
+</defs></svg>
+
+<header>
+  <div class="lg"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></div>
+  <div><h1 id="ttl">Tolerancije</h1><small id="sub">ISO 286 · provrt i osovina</small></div>
+</header>
+
+<main>
+<!-- ================= ISO 286 ================= -->
+<section class="tab on" id="t-286">
+  <div class="card">
+    <div class="grid2">
+      <label><span class="lbl">Nazivna mjera Ø (mm)</span><input class="fld" id="d286" inputmode="decimal" autocomplete="off" value="20"></label>
+      <label><span class="lbl">Tolerancija</span><input class="fld" id="t286" autocomplete="off" autocapitalize="off" spellcheck="false" value="h7" placeholder="h7"></label>
+    </div>
+    <div class="chips" id="quick"></div>
+    <p class="note" style="margin-top:10px">Upišite npr. <b>h7</b> za provrt i osovinu, <b>H7/g6</b> za nalijeganje ili sve odjednom u prvo polje: <b>20h7</b>.</p>
+  </div>
+
+  <div id="err286" class="card err" style="display:none"></div>
+  <div id="out286">
+    <div class="res">
+      <div class="rc hole" id="cH">
+        <div class="rch"><span class="kind">PROVRT</span><button class="tonal" data-chg="H">Promijeni</button></div>
+        <div class="big"><span class="nom" id="hN"></span><span class="cls" id="hC"></span><span class="stk"><span id="hU"></span><span id="hL"></span></span></div>
+        <div class="lim">max <b id="hMax"></b> &nbsp;·&nbsp; min <b id="hMin"></b></div>
+        <div class="chg" id="chgH" hidden><div class="chips" id="chipsH"></div></div>
+        <div class="meas"><span>Izmjereno</span><input class="fld" id="mh" inputmode="decimal" autocomplete="off" placeholder="mm"></div>
+        <div class="vd" id="vh"></div>
+      </div>
+      <div class="rc shaft" id="cS">
+        <div class="rch"><span class="kind">OSOVINA</span><button class="tonal" data-chg="S">Promijeni</button></div>
+        <div class="big"><span class="nom" id="sN"></span><span class="cls" id="sC"></span><span class="stk"><span id="sU"></span><span id="sL"></span></span></div>
+        <div class="lim">max <b id="sMax"></b> &nbsp;·&nbsp; min <b id="sMin"></b></div>
+        <div class="chg" id="chgS" hidden><div class="chips" id="chipsS"></div></div>
+        <div class="meas"><span>Izmjereno</span><input class="fld" id="ms" inputmode="decimal" autocomplete="off" placeholder="mm"></div>
+        <div class="vd" id="vs"></div>
+      </div>
+    </div>
+    <div class="card" id="fitCard"><div class="fit" id="fitLine"></div></div>
+    <div class="card"><h2>Skica</h2><div id="sk286"></div></div>
+    <details id="more286"><summary>Više podataka</summary><div class="in" id="moreIn"></div></details>
+  </div>
+  <details open><summary>Preporuke – najčešće tolerancije</summary><div class="in" id="recs"></div></details>
+</section>
+
+<!-- ================= ISO 2768 ================= -->
+<section class="tab" id="t-2768">
+  <div class="seg" id="seg2768">
+    <button data-m="lin" class="on">Duljine</button><button data-m="rad">Radijus</button><button data-m="ang">Kut</button><button data-m="geo">Oblik</button>
+  </div>
+  <div class="card">
+    <div class="grid2">
+      <label><span class="lbl" id="l2768">Nazivna mjera (mm)</span><input class="fld" id="d2768" inputmode="decimal" autocomplete="off" value="50"></label>
+      <label id="a2768w" style="display:none"><span class="lbl">Nazivni kut (°)</span><input class="fld" id="a2768" inputmode="decimal" autocomplete="off" value="90"></label>
+    </div>
+    <span class="lbl" style="margin-top:14px">Razred</span>
+    <div class="seg" id="k2768" style="margin:0"><button data-m="f">f</button><button data-m="m" class="on">m</button><button data-m="c">c</button><button data-m="v">v</button></div>
+    <p class="note" id="kn2768">f fino · m srednje · c grubo · v vrlo grubo</p>
+    <div class="seg" id="kg2768" style="margin:0;display:none"><button data-m="H">H</button><button data-m="K" class="on">K</button><button data-m="L">L</button></div>
+  </div>
+  <div class="card" id="r2768"></div>
+  <div class="card" id="mc2768">
+    <h2>Provjera izmjerene mjere</h2>
+    <input class="fld" id="m2768" inputmode="decimal" autocomplete="off" placeholder="Izmjereno">
+    <div class="vd" id="v2768"></div>
+  </div>
+  <div class="card"><h2>Skica</h2><div id="sk2768"></div></div>
+  <div class="card" id="tb2768"></div>
+</section>
+
+<!-- ================= ISO 13920 ================= -->
+<section class="tab" id="t-13920">
+  <div class="seg" id="seg13920">
+    <button data-m="lin" class="on">Duljine</button><button data-m="ang">Kut</button><button data-m="geo">Ravnost</button>
+  </div>
+  <div class="card">
+    <div class="grid2">
+      <label><span class="lbl" id="l13920">Nazivna mjera (mm)</span><input class="fld" id="d13920" inputmode="decimal" autocomplete="off" value="1500"></label>
+      <label id="a13920w" style="display:none"><span class="lbl">Nazivni kut (°)</span><input class="fld" id="a13920" inputmode="decimal" autocomplete="off" value="90"></label>
+    </div>
+    <span class="lbl" style="margin-top:14px">Razred</span>
+    <div class="seg" id="k13920" style="margin:0"><button data-m="A">A</button><button data-m="B" class="on">B</button><button data-m="C">C</button><button data-m="D">D</button></div>
+    <div class="seg" id="kg13920" style="margin:0;display:none"><button data-m="E">E</button><button data-m="F" class="on">F</button><button data-m="G">G</button><button data-m="H">H</button></div>
+  </div>
+  <div class="card" id="r13920"></div>
+  <div class="card" id="mc13920">
+    <h2>Provjera izmjerene mjere</h2>
+    <input class="fld" id="m13920" inputmode="decimal" autocomplete="off" placeholder="Izmjereno">
+    <div class="vd" id="v13920"></div>
+  </div>
+  <div class="card"><h2>Skica</h2><div id="sk13920"></div></div>
+  <div class="card" id="tb13920"></div>
+</section>
+
+<!-- ================= Navoji ================= -->
+<section class="tab" id="t-nav">
+  <div class="card">
+    <span class="lbl">Vrsta navoja</span>
+    <div class="chips" id="thType" style="margin-top:0"></div>
+    <div class="grid2" style="margin-top:14px">
+      <label><span class="lbl">Navoj</span><select class="fld" id="thr"></select></label>
+      <label id="thpW"><span class="lbl">Korak</span><select class="fld" id="thp"></select></label>
+    </div>
+  </div>
+  <div class="card" id="rnav"></div>
+  <div class="card"><h2>Skica</h2><div id="sknav"></div></div>
+  <div class="card">
+    <h2>Koji je ovo navoj?</h2>
+    <div class="grid2">
+      <label><span class="lbl">Izmjereni vanjski Ø (mm)</span><input class="fld sm" id="idD" inputmode="decimal" autocomplete="off" placeholder="npr. 20,9"></label>
+      <label><span class="lbl">Korak (mm) ili navoja/inč</span><input class="fld sm" id="idP" inputmode="decimal" autocomplete="off" placeholder="npr. 1,5 ili 14"></label>
+    </div>
+    <div class="list" id="idOut"></div>
+    <p class="note">Korak izmjerite češljem ili pomičnom mjerkom preko 10 navoja (÷10). Vrijednost veća od 6 tumači se kao broj navoja po inču (TPI).</p>
+  </div>
+</section>
+
+<!-- ================= Ostalo ================= -->
+<section class="tab" id="t-ost">
+  <div class="card">
+    <h2>Inči ↔ milimetri</h2>
+    <div class="grid2">
+      <label><span class="lbl">Inči</span><input class="fld sm" id="inch" inputmode="decimal" placeholder="npr. 1 1/4" autocomplete="off"></label>
+      <label><span class="lbl">Milimetri</span><input class="fld sm" id="mm" inputmode="decimal" autocomplete="off"></label>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Kut: decimalno ↔ ° ′ ″</h2>
+    <div class="grid2">
+      <label><span class="lbl">Decimalno (°)</span><input class="fld sm" id="dec" inputmode="decimal" placeholder="30,25" autocomplete="off"></label>
+      <label><span class="lbl">° ′ ″ (s razmakom)</span><input class="fld sm" id="dms" inputmode="decimal" placeholder="30 15 0" autocomplete="off"></label>
+    </div>
+  </div>
+  <details><summary>Hrapavost Ra ↔ N</summary><div class="in scroll" id="raTbl"></div></details>
+  <details><summary>O aplikaciji</summary><div class="in">
+    <p class="note" style="margin-top:0">ISO 286-1/-2 (do 500 mm), ISO 2768-1/-2, ISO 13920, ISO 261/724, ISO 228-1, ISO 7-1, ASME B1.1, ASME B1.20.1, ISO 2904. Radi bez interneta nakon prvog otvaranja. Mjerodavni su crtež i važeće izdanje norme.</p>
+    <p class="note">Toolbox · verzija <span id="ver"></span></p>
+  </div></details>
+</section>
+</main>
+
+<nav id="nav">
+  <button data-t="286" class="on"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg></i>ISO 286</button>
+  <button data-t="2768"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17h18M3 17v-4M21 17v-4M7 17v-2M11 17v-2M15 17v-2M3 8h18M6 5L3 8l3 3M18 5l3 3-3 3"/></svg></i>ISO 2768</button>
+  <button data-t="13920"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V7h16v13M4 7l4-3h8l4 3M9 7v13M15 7v13"/></svg></i>ISO 13920</button>
+  <button data-t="nav"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2h8v4H8zM9 6v16M15 6v16M9 9l6 2M9 13l6 2M9 17l6 2"/></svg></i>Navoji</button>
+  <button data-t="ost"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg></i>Ostalo</button>
+</nav>
+
+<script>
+// ===== Podaci i proračuni: ISO 286, ISO 2768, ISO 13920, navoji =====
+// Sve vrijednosti odstupanja u µm (ISO 286), mjere u mm.
+var TOL = (function () {
+  // ---------- ISO 286-1: osnovne tolerancije IT1..IT18 (µm), nazivne mjere do 500 mm ----------
+  var R13 = [3, 6, 10, 18, 30, 50, 80, 120, 180, 250, 315, 400, 500];
+  var R13L = ["0–3", "3–6", "6–10", "10–18", "18–30", "30–50", "50–80", "80–120", "120–180", "180–250", "250–315", "315–400", "400–500"];
+  var R25 = [3, 6, 10, 14, 18, 24, 30, 40, 50, 65, 80, 100, 120, 140, 160, 180, 200, 225, 250, 280, 315, 355, 400, 450, 500];
+  var IT = [
+    [0.8, 1.2, 2, 3, 4, 6, 10, 14, 25, 40, 60, 100, 140, 250, 400, 600, 1000, 1400],
+    [1, 1.5, 2.5, 4, 5, 8, 12, 18, 30, 48, 75, 120, 180, 300, 480, 750, 1200, 1800],
+    [1, 1.5, 2.5, 4, 6, 9, 15, 22, 36, 58, 90, 150, 220, 360, 580, 900, 1500, 2200],
+    [1.2, 2, 3, 5, 8, 11, 18, 27, 43, 70, 110, 180, 270, 430, 700, 1100, 1800, 2700],
+    [1.5, 2.5, 4, 6, 9, 13, 21, 33, 52, 84, 130, 210, 330, 520, 840, 1300, 2100, 3300],
+    [1.5, 2.5, 4, 7, 11, 16, 25, 39, 62, 100, 160, 250, 390, 620, 1000, 1600, 2500, 3900],
+    [2, 3, 5, 8, 13, 19, 30, 46, 74, 120, 190, 300, 460, 740, 1200, 1900, 3000, 4600],
+    [2.5, 4, 6, 10, 15, 22, 35, 54, 87, 140, 220, 350, 540, 870, 1400, 2200, 3500, 5400],
+    [3.5, 5, 8, 12, 18, 25, 40, 63, 100, 160, 250, 400, 630, 1000, 1600, 2500, 4000, 6300],
+    [4.5, 7, 10, 14, 20, 29, 46, 72, 115, 185, 290, 460, 720, 1150, 1850, 2900, 4600, 7200],
+    [6, 8, 12, 16, 23, 32, 52, 81, 130, 210, 320, 520, 810, 1300, 2100, 3200, 5200, 8100],
+    [7, 9, 13, 18, 25, 36, 57, 89, 140, 230, 360, 570, 890, 1400, 2300, 3600, 5700, 8900],
+    [8, 10, 15, 20, 27, 40, 63, 97, 155, 250, 400, 630, 970, 1550, 2500, 4000, 6300, 9700]
+  ];
+  function idx(arr, d) { for (var i = 0; i < arr.length; i++) if (d <= arr[i]) return i; return -1; }
+  function itVal(d, g) { var i = idx(R13, d); return IT[i][g - 1]; }
+
+  // ---------- ISO 286-2: osnovna odstupanja osovina (µm) ----------
+  // gornje odstupanje es (a–h), po glavnim rasponima (13)
+  var ES_MAIN = {
+    d: [-20, -30, -40, -50, -65, -80, -100, -120, -145, -170, -190, -210, -230],
+    e: [-14, -20, -25, -32, -40, -50, -60, -72, -85, -100, -110, -125, -135],
+    f: [-6, -10, -13, -16, -20, -25, -30, -36, -43, -50, -56, -62, -68],
+    g: [-2, -4, -5, -6, -7, -9, -10, -12, -14, -15, -17, -18, -20],
+    h: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  };
+  // c po finim rasponima (25)
+  var ES_FINE = {
+    c: [-60, -70, -80, -95, -95, -110, -110, -120, -130, -140, -150, -170, -180, -200, -210, -230, -240, -260, -280, -300, -330, -360, -400, -440, -480]
+  };
+  // donje odstupanje ei (k–u)
+  var EI_MAIN = {
+    k: [0, 1, 1, 1, 2, 2, 2, 3, 3, 4, 4, 4, 5], // vrijedi za IT4–IT7, inače 0
+    m: [2, 4, 6, 7, 8, 9, 11, 13, 15, 17, 20, 21, 23],
+    n: [4, 8, 10, 12, 15, 17, 20, 23, 27, 31, 34, 37, 40],
+    p: [6, 12, 15, 18, 22, 26, 32, 37, 43, 50, 56, 62, 68]
+  };
+  var EI_FINE = {
+    r: [10, 15, 19, 23, 23, 28, 28, 34, 34, 41, 43, 51, 54, 63, 65, 68, 77, 80, 84, 94, 98, 108, 114, 126, 132],
+    s: [14, 19, 23, 28, 28, 35, 35, 43, 43, 53, 59, 71, 79, 92, 100, 108, 122, 130, 140, 158, 170, 190, 208, 232, 252],
+    t: [null, null, null, null, null, null, 41, 48, 54, 66, 75, 91, 104, 122, 134, 146, 166, 180, 196, 218, 240, 268, 294, 330, 360],
+    u: [18, 23, 28, 33, 33, 41, 48, 60, 70, 87, 102, 124, 144, 170, 190, 210, 236, 258, 284, 315, 350, 390, 435, 490, 540]
+  };
+  // j (samo j5, j6, j7) – donje odstupanje ei
+  var J_SHAFT = {
+    5: [-2, -2, -2, -3, -4, -5, -7, -9, -11, -13, -16, -18, -20],
+    6: [-2, -2, -2, -3, -4, -5, -7, -9, -11, -13, -16, -18, -20],
+    7: [-4, -4, -5, -6, -8, -10, -12, -15, -18, -21, -26, -28, -32]
+  };
+  // J (samo J6, J7, J8) – gornje odstupanje ES
+  var J_HOLE = {
+    6: [2, 5, 5, 6, 8, 10, 13, 16, 18, 22, 25, 29, 33],
+    7: [4, 6, 8, 10, 12, 14, 18, 22, 26, 30, 36, 39, 43],
+    8: [6, 10, 12, 15, 20, 24, 28, 34, 41, 47, 55, 60, 66]
+  };
+
+  var SHAFT_LETTERS = ["c", "d", "e", "f", "g", "h", "js", "j", "k", "m", "n", "p", "r", "s", "t", "u"];
+  var HOLE_LETTERS = ["C", "D", "E", "F", "G", "H", "JS", "J", "K", "M", "N", "P", "R", "S", "T", "U"];
+
+  function round3(x) { return Math.round(x * 1000) / 1000; }
+
+  function jsHalf(it, g) {
+    // ISO 286-1: za IT7–IT11 neparna vrijednost zaokružuje se na (IT−1)/2
+    if (g >= 7 && g <= 11 && it % 2 === 1) return (it - 1) / 2;
+    return it / 2;
+  }
+
+  function checkSize(d) {
+    if (!(d > 0)) return "Unesite nazivnu mjeru veću od 0.";
+    if (d > 500) return "Kalkulator pokriva nazivne mjere do 500 mm.";
+    return null;
+  }
+
+  // Osovina: vraća {es, ei, it} u µm ili {err}
+  function shaft(letter, g, d) {
+    var e = checkSize(d); if (e) return { err: e };
+    if (g < 1 || g > 18) return { err: "Kvaliteta mora biti IT1–IT18." };
+    var i = idx(R13, d), f = idx(R25, d), it = IT[i][g - 1], es, ei;
+    if (ES_MAIN[letter]) { es = ES_MAIN[letter][i]; ei = es - it; }
+    else if (ES_FINE[letter]) { es = ES_FINE[letter][f]; ei = es - it; }
+    else if (letter === "js") { var h = jsHalf(it, g); es = h; ei = -h; }
+    else if (letter === "j") {
+      if (!J_SHAFT[g]) return { err: "Polje j definirano je samo za j5, j6 i j7. Koristite js." };
+      ei = J_SHAFT[g][i]; es = ei + it;
+    } else if (letter === "k") {
+      ei = (g >= 4 && g <= 7) ? EI_MAIN.k[i] : 0; es = ei + it;
+    } else if (EI_MAIN[letter]) { ei = EI_MAIN[letter][i]; es = ei + it; }
+    else if (EI_FINE[letter]) {
+      ei = EI_FINE[letter][f];
+      if (ei === null) return { err: "Polje " + letter + " nije definirano za mjere do 24 mm (koristite u)." };
+      es = ei + it;
+    } else return { err: "Nepoznato polje: " + letter };
+    return { es: es, ei: ei, it: it };
+  }
+
+  function delta(d, g) {
+    if (d <= 3 || g < 3 || g > 8) return 0;
+    var i = idx(R13, d);
+    return round3(IT[i][g - 1] - IT[i][g - 2]);
+  }
+
+  // Provrt: vraća {ES, EI, it} u µm ili {err}
+  function hole(letter, g, d) {
+    var e = checkSize(d); if (e) return { err: e };
+    if (g < 1 || g > 18) return { err: "Kvaliteta mora biti IT1–IT18." };
+    var i = idx(R13, d), it = IT[i][g - 1], L = letter.toLowerCase(), ES, EI, s;
+    if (["c", "d", "e", "f", "g", "h"].indexOf(L) >= 0) {
+      s = shaft(L, g, d); EI = -s.es; ES = EI + it;
+    } else if (L === "js") { var h = jsHalf(it, g); ES = h; EI = -h; }
+    else if (L === "j") {
+      if (!J_HOLE[g]) return { err: "Polje J definirano je samo za J6, J7 i J8. Koristite JS." };
+      ES = J_HOLE[g][i]; EI = ES - it;
+    } else if (L === "k") {
+      if (d <= 3 || g > 8) ES = 0;
+      else ES = -EI_MAIN.k[i] + delta(d, g);
+      EI = ES - it;
+    } else if (L === "m") {
+      if (d > 250 && d <= 315 && g === 6) ES = -9; // iznimka ISO 286-2
+      else ES = -EI_MAIN.m[i] + (g <= 8 ? delta(d, g) : 0);
+      EI = ES - it;
+    } else if (L === "n") {
+      if (d <= 3) ES = -4;
+      else ES = g <= 8 ? -EI_MAIN.n[i] + delta(d, g) : 0;
+      EI = ES - it;
+    } else if (["p", "r", "s", "t", "u"].indexOf(L) >= 0) {
+      s = shaft(L, g, d); if (s.err) return { err: s.err.replace("Polje " + L, "Polje " + letter).replace("koristite u", "koristite U") };
+      ES = -s.ei + (g <= 7 ? delta(d, g) : 0); EI = ES - it;
+    } else return { err: "Nepoznato polje: " + letter };
+    return { ES: round3(ES), EI: round3(EI), it: it };
+  }
+
+  function fit(d, hl, hg, sl, sg) {
+    var H = hole(hl, hg, d), S = shaft(sl, sg, d);
+    if (H.err) return { err: "Provrt: " + H.err };
+    if (S.err) return { err: "Osovina: " + S.err };
+    var smax = round3(H.ES - S.ei), smin = round3(H.EI - S.es), type;
+    if (smin >= 0) type = "zazor"; else if (smax <= 0) type = "preklop"; else type = "prijelaz";
+    return { H: H, S: S, max: smax, min: smin, type: type };
+  }
+
+  // ---------- ISO 2768-1 ----------
+  var I2768_LIN_R = [[0.5, 3], [3, 6], [6, 30], [30, 120], [120, 400], [400, 1000], [1000, 2000], [2000, 4000]];
+  var I2768_LIN = {
+    f: [0.05, 0.05, 0.1, 0.15, 0.2, 0.3, 0.5, null],
+    m: [0.1, 0.1, 0.2, 0.3, 0.5, 0.8, 1.2, 2],
+    c: [0.2, 0.3, 0.5, 0.8, 1.2, 2, 3, 4],
+    v: [null, 0.5, 1, 1.5, 2.5, 4, 6, 8]
+  };
+  var I2768_RAD_R = [[0.5, 3], [3, 6], [6, Infinity]];
+  var I2768_RAD = { f: [0.2, 0.5, 1], m: [0.2, 0.5, 1], c: [0.4, 1, 2], v: [0.4, 1, 2] };
+  var I2768_ANG_R = [[0, 10], [10, 50], [50, 120], [120, 400], [400, Infinity]];
+  // u kutnim minutama
+  var I2768_ANG = { f: [60, 30, 20, 10, 5], m: [60, 30, 20, 10, 5], c: [90, 60, 30, 15, 10], v: [180, 120, 60, 30, 20] };
+  // ISO 2768-2
+  var I2768_2 = {
+    flat: { r: [[0, 10], [10, 30], [30, 100], [100, 300], [300, 1000], [1000, 3000]], H: [0.02, 0.05, 0.1, 0.2, 0.3, 0.4], K: [0.05, 0.1, 0.2, 0.4, 0.6, 0.8], L: [0.1, 0.2, 0.4, 0.8, 1.2, 1.6] },
+    perp: { r: [[0, 100], [100, 300], [300, 1000], [1000, 3000]], H: [0.2, 0.3, 0.4, 0.5], K: [0.4, 0.6, 0.8, 1], L: [0.6, 1, 1.5, 2] },
+    sym: { r: [[0, 100], [100, 300], [300, 1000], [1000, 3000]], H: [0.5, 0.5, 0.5, 0.5], K: [0.6, 0.6, 0.8, 1], L: [0.6, 1, 1.5, 2] },
+    run: { H: 0.1, K: 0.2, L: 0.5 }
+  };
+  // prvi raspon uključuje donju granicu, ostali: (od, do]
+  function rIdx(ranges, x) {
+    for (var i = 0; i < ranges.length; i++) {
+      var a = ranges[i][0], b = ranges[i][1];
+      if ((i === 0 ? x >= a : x > a) && x <= b) return i;
+    }
+    return -1;
+  }
+
+  // ---------- ISO 13920 ----------
+  var I13920_LIN_R = [[2, 30], [30, 120], [120, 400], [400, 1000], [1000, 2000], [2000, 4000], [4000, 8000], [8000, 12000], [12000, 16000], [16000, 20000], [20000, Infinity]];
+  var I13920_LIN = {
+    A: [1, 1, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+    B: [1, 2, 2, 3, 4, 6, 8, 10, 12, 14, 16],
+    C: [1, 3, 4, 6, 8, 11, 14, 18, 21, 24, 27],
+    D: [1, 4, 7, 9, 12, 16, 21, 27, 32, 36, 40]
+  };
+  var I13920_ANG_R = [[0, 400], [400, 1000], [1000, Infinity]];
+  var I13920_ANG = { A: [20, 15, 10], B: [45, 30, 20], C: [60, 45, 30], D: [90, 75, 60] }; // minute
+  var I13920_ANG_MM = { A: [6, 4.5, 3], B: [13, 9, 6], C: [18, 13, 9], D: [26, 22, 18] }; // mm/m
+  var I13920_GEO_R = [[30, 120], [120, 400], [400, 1000], [1000, 2000], [2000, 4000], [4000, 8000], [8000, 12000], [12000, 16000], [16000, 20000], [20000, Infinity]];
+  var I13920_GEO = {
+    E: [0.5, 1, 1.5, 2, 3, 4, 5, 6, 7, 8],
+    F: [1, 1.5, 3, 4.5, 6, 8, 10, 12, 14, 16],
+    G: [1.5, 3, 5.5, 9, 11, 16, 20, 22, 25, 25],
+    H: [2.5, 5, 9, 14, 18, 26, 32, 36, 40, 40]
+  };
+
+  // ---------- Metrički navoji (ISO 261/262), provrti ISO 273, ključevi ISO 4032 ----------
+  // [oznaka, d, korak, svrdlo za ureznicu, ISO273 fino, srednje, grubo, ključ]
+  var THREADS = [
+    ["M1", 1, 0.25, 0.75, null, null, null, null],
+    ["M1.2", 1.2, 0.25, 0.95, null, null, null, null],
+    ["M1.6", 1.6, 0.35, 1.25, 1.7, 1.8, 2, 3.2],
+    ["M2", 2, 0.4, 1.6, 2.2, 2.4, 2.6, 4],
+    ["M2.5", 2.5, 0.45, 2.05, 2.7, 2.9, 3.1, 5],
+    ["M3", 3, 0.5, 2.5, 3.2, 3.4, 3.6, 5.5],
+    ["M4", 4, 0.7, 3.3, 4.3, 4.5, 4.8, 7],
+    ["M5", 5, 0.8, 4.2, 5.3, 5.5, 5.8, 8],
+    ["M6", 6, 1, 5, 6.4, 6.6, 7, 10],
+    ["M8", 8, 1.25, 6.8, 8.4, 9, 10, 13],
+    ["M10", 10, 1.5, 8.5, 10.5, 11, 12, 16],
+    ["M12", 12, 1.75, 10.2, 13, 13.5, 14.5, 18],
+    ["M14", 14, 2, 12, 15, 15.5, 16.5, 21],
+    ["M16", 16, 2, 14, 17, 17.5, 18.5, 24],
+    ["M18", 18, 2.5, 15.5, 19, 20, 21, 27],
+    ["M20", 20, 2.5, 17.5, 21, 22, 24, 30],
+    ["M22", 22, 2.5, 19.5, 23, 24, 26, 34],
+    ["M24", 24, 3, 21, 25, 26, 28, 36],
+    ["M27", 27, 3, 24, 28, 30, 32, 41],
+    ["M30", 30, 3.5, 26.5, 31, 33, 35, 46],
+    ["M33", 33, 3.5, 29.5, 34, 36, 38, 50],
+    ["M36", 36, 4, 32, 37, 39, 42, 55],
+    ["M42", 42, 4.5, 37.5, 43, 45, 48, 65],
+    ["M48", 48, 5, 43, 50, 52, 56, 75],
+    ["M56", 56, 5.5, 50.5, 58, 62, 66, 85],
+    ["M64", 64, 6, 58, 66, 70, 74, 95]
+  ];
+  // Najčešći fini koraci
+  var FINE = { 8: [1], 10: [1, 1.25], 12: [1.25, 1.5], 14: [1.5], 16: [1.5], 18: [1.5, 2], 20: [1.5, 2], 22: [1.5, 2], 24: [2], 27: [2], 30: [2], 33: [2], 36: [3], 42: [3], 48: [3], 56: [4], 64: [4] };
+
+  // ---------- Hrapavost: N-razredi (ISO 1302:1992) ----------
+  var RA_N = [["N12", 50], ["N11", 25], ["N10", 12.5], ["N9", 6.3], ["N8", 3.2], ["N7", 1.6], ["N6", 0.8], ["N5", 0.4], ["N4", 0.2], ["N3", 0.1], ["N2", 0.05], ["N1", 0.025]];
+
+  return {
+    R13: R13, R13L: R13L, IT: IT, itVal: itVal, idx: idx, shaft: shaft, hole: hole, fit: fit, delta: delta,
+    SHAFT_LETTERS: SHAFT_LETTERS, HOLE_LETTERS: HOLE_LETTERS,
+    I2768_LIN_R: I2768_LIN_R, I2768_LIN: I2768_LIN, I2768_RAD_R: I2768_RAD_R, I2768_RAD: I2768_RAD,
+    I2768_ANG_R: I2768_ANG_R, I2768_ANG: I2768_ANG, I2768_2: I2768_2, rIdx: rIdx,
+    I13920_LIN_R: I13920_LIN_R, I13920_LIN: I13920_LIN, I13920_ANG_R: I13920_ANG_R, I13920_ANG: I13920_ANG,
+    I13920_ANG_MM: I13920_ANG_MM, I13920_GEO_R: I13920_GEO_R, I13920_GEO: I13920_GEO,
+    THREADS: THREADS, FINE: FINE, RA_N: RA_N, round3: round3
+  };
+})();
+if (typeof module !== "undefined") module.exports = TOL;
+
+// ===== Navoji: metrički, UNC/UNF, cijevni G i R/Rc, NPT, trapezni Tr =====
+var THR = (function () {
+  var IN = 25.4;
+  function r2(x) { return Math.round(x * 1000) / 1000; }
+  var list = [];
+  // --- Metrički normalni i fini (ISO 261/262/724) ---
+  TOL.THREADS.forEach(function (t) {
+    list.push({ type: "M", name: t[0], d: t[1], P: t[2], drill: t[3], fine: false, clr: t[4] ? [t[4], t[5], t[6]] : null, sw: t[7] });
+    (TOL.FINE[t[1]] || []).forEach(function (p) {
+      list.push({ type: "M", name: t[0] + "×" + String(p).replace(".", ","), d: t[1], P: p, drill: Math.round((t[1] - p) * 10) / 10, fine: true, clr: t[4] ? [t[4], t[5], t[6]] : null, sw: t[7] });
+    });
+  });
+  // --- UNC / UNF (ASME B1.1): [oznaka, d (in), TPI, svrdlo mm] ---
+  var UNC = [["#4-40", 0.112, 40, 2.35], ["#6-32", 0.138, 32, 2.85], ["#8-32", 0.164, 32, 3.5], ["#10-24", 0.19, 24, 3.9],
+    ["1/4\"-20", 0.25, 20, 5.1], ["5/16\"-18", 0.3125, 18, 6.6], ["3/8\"-16", 0.375, 16, 8], ["7/16\"-14", 0.4375, 14, 9.4],
+    ["1/2\"-13", 0.5, 13, 10.8], ["9/16\"-12", 0.5625, 12, 12.2], ["5/8\"-11", 0.625, 11, 13.5], ["3/4\"-10", 0.75, 10, 16.5],
+    ["7/8\"-9", 0.875, 9, 19.5], ["1\"-8", 1, 8, 22.25], ["1 1/4\"-7", 1.25, 7, 28], ["1 1/2\"-6", 1.5, 6, 34]];
+  var UNF = [["#10-32", 0.19, 32, 4.1], ["1/4\"-28", 0.25, 28, 5.5], ["5/16\"-24", 0.3125, 24, 6.9], ["3/8\"-24", 0.375, 24, 8.5],
+    ["7/16\"-20", 0.4375, 20, 9.9], ["1/2\"-20", 0.5, 20, 11.5], ["9/16\"-18", 0.5625, 18, 12.9], ["5/8\"-18", 0.625, 18, 14.5],
+    ["3/4\"-16", 0.75, 16, 17.5], ["7/8\"-14", 0.875, 14, 20.4], ["1\"-12", 1, 12, 23.25]];
+  UNC.forEach(function (t) { list.push({ type: "UNC", name: t[0] + " UNC", d: r2(t[1] * IN), P: r2(IN / t[2]), tpi: t[2], drill: t[3] }); });
+  UNF.forEach(function (t) { list.push({ type: "UNF", name: t[0] + " UNF", d: r2(t[1] * IN), P: r2(IN / t[2]), tpi: t[2], drill: t[3] }); });
+  // --- Cijevni G (ISO 228-1, cilindrični) i R/Rc (ISO 7-1, konični 1:16): [oznaka, TPI, d mm, svrdlo G, svrdlo Rc] ---
+  var BSP = [["1/8", 28, 9.728, 8.8, 8.4], ["1/4", 19, 13.157, 11.8, 11.2], ["3/8", 19, 16.662, 15.25, 14.75], ["1/2", 14, 20.955, 19, 18.25],
+    ["5/8", 14, 22.911, 21, null], ["3/4", 14, 26.441, 24.5, 23.75], ["1", 11, 33.249, 30.75, 30], ["1 1/4", 11, 41.91, 39.5, 38.5],
+    ["1 1/2", 11, 47.803, 45.25, 44.5], ["2", 11, 59.614, 57, 56], ["2 1/2", 11, 75.184, 72.5, null], ["3", 11, 87.884, 85.5, null]];
+  BSP.forEach(function (t) { list.push({ type: "G", name: "G " + t[0], d: t[2], P: r2(IN / t[1]), tpi: t[1], drill: t[3] }); });
+  BSP.forEach(function (t) { if (t[4]) list.push({ type: "R", name: "R " + t[0] + " / Rc " + t[0], d: t[2], P: r2(IN / t[1]), tpi: t[1], drill: t[4] }); });
+  // --- NPT (ASME B1.20.1, konični 1:16): [oznaka, TPI, OD mm, svrdlo mm] ---
+  var NPT = [["1/8", 27, 10.287, 8.7], ["1/4", 18, 13.716, 11.1], ["3/8", 18, 17.145, 14.7], ["1/2", 14, 21.336, 18.3],
+    ["3/4", 14, 26.67, 23.4], ["1", 11.5, 33.401, 29.4], ["1 1/4", 11.5, 42.164, 38.1], ["1 1/2", 11.5, 48.26, 44], ["2", 11.5, 60.325, 56.4]];
+  NPT.forEach(function (t) { list.push({ type: "NPT", name: t[0] + "\" NPT", d: t[2], P: r2(IN / t[1]), tpi: t[1], drill: t[3] }); });
+  // --- Trapezni Tr (ISO 2904, prednosni korak) ---
+  var TR = [[10, 2], [12, 3], [14, 3], [16, 4], [18, 4], [20, 4], [22, 5], [24, 5], [26, 5], [28, 5], [30, 6], [32, 6], [36, 6], [40, 7], [44, 7], [48, 8], [50, 8], [52, 8], [60, 9], [70, 10], [80, 10]];
+  TR.forEach(function (t) { list.push({ type: "Tr", name: "Tr " + t[0] + "×" + t[1], d: t[0], P: t[1], drill: t[0] - t[1] }); });
+
+  var TYPES = {
+    M: { label: "Metrički", angle: 60, desc: "Metrički ISO navoj (ISO 261), kut profila 60°." },
+    UNC: { label: "UNC", angle: 60, desc: "Unified grubi inčni navoj (ASME B1.1), kut profila 60°." },
+    UNF: { label: "UNF", angle: 60, desc: "Unified fini inčni navoj (ASME B1.1), kut profila 60°." },
+    G: { label: "G (BSPP)", angle: 55, desc: "Whitworthov cijevni cilindrični navoj (ISO 228-1), kut 55°. Ne brtvi u navoju (brtva/O-prsten)." },
+    R: { label: "R/Rc (BSPT)", angle: 55, desc: "Whitworthov cijevni konični navoj 1:16 (ISO 7-1 / EN 10226), kut 55°. Brtvi u navoju. R = vanjski, Rc = unutarnji konični, Rp = unutarnji cilindrični." },
+    NPT: { label: "NPT", angle: 60, desc: "Američki cijevni konični navoj 1:16 (ASME B1.20.1), kut 60°. Nije zamjenjiv s R/BSPT." },
+    Tr: { label: "Trapezni Tr", angle: 30, desc: "Metrički trapezni navoj (ISO 2904), kut 30°. Za vretena i prijenos gibanja." }
+  };
+
+  // Geometrija po vrsti
+  function geo(t) {
+    var d = t.d, P = t.P, o = [];
+    if (t.type === "Tr") {
+      var ac = P <= 1.5 ? 0.15 : P <= 5 ? 0.25 : P <= 12 ? 0.5 : 1, h3 = 0.5 * P + ac;
+      o.push(["Srednji promjer d2", d - 0.5 * P], ["Jezgra vijka d3", d - 2 * h3], ["Jezgra matice D1", d - P], ["Vanjski promjer matice D4", d + 2 * ac], ["Dubina navoja h3", h3]);
+    } else if (t.type === "G" || t.type === "R") {
+      o.push(["Srednji promjer d2", d - 0.640327 * P], ["Promjer jezgre d1", d - 1.280654 * P], ["Dubina navoja h", 0.640327 * P]);
+    } else if (t.type === "NPT") {
+      o.push(["Dubina navoja h", 0.8 * P], ["Konus", null]);
+    } else {
+      o.push(["Srednji promjer d2", d - 0.649519 * P], ["Jezgra vijka d3", d - 1.226869 * P], ["Jezgra matice D1", d - 1.082532 * P], ["Dubina navoja h3", 0.613435 * P]);
+    }
+    return o;
+  }
+
+  // Prepoznavanje: izmjereni vanjski promjer (mm) i korak (mm) ili TPI
+  function identify(dm, P, tpi) {
+    var Pm = P > 0 ? P : tpi > 0 ? IN / tpi : 0;
+    return list.map(function (t) {
+      var dd = Math.abs(dm - t.d) / t.d, dp = Pm ? Math.abs(Pm - t.P) / t.P : 0;
+      return { t: t, dd: dd, dp: dp, score: dd + (Pm ? dp * 0.5 : 0) };
+    }).filter(function (x) { return x.dd < 0.06 && (!Pm || x.dp < 0.04); })
+      .sort(function (a, b) { return a.score - b.score; }).slice(0, 6);
+  }
+
+  return { list: list, TYPES: TYPES, geo: geo, identify: identify };
+})();
+
+</script>
+<script>
+{
+const VERSION="2.0.0 (04.12.2026.)";
+const $=id=>document.getElementById(id);
+const T=TOL;
+
+// ---------- pomoćne ----------
+function num(v){if(v==null)return NaN;v=String(v).trim().replace(",",".");return v===""?NaN:Number(v)}
+function f3(x){return (Math.round(x*1000)/1000).toFixed(3).replace(".",",")}
+function fx(x,d){return (Math.round(x*10**d)/10**d).toFixed(d).replace(".",",")}
+function fn(x){return String(Math.round(x*10000)/10000).replace(".",",")}
+function sgn(um){return um===0?"0":(um>0?"+":"−")+f3(Math.abs(um)/1000)}
+function sgnu(um){return um===0?"0":(um>0?"+":"−")+fn(Math.abs(um))}
+function store(k,v){try{localStorage.setItem("nmpTol2."+k,v)}catch(e){}}
+function load(k){try{return localStorage.getItem("nmpTol2."+k)}catch(e){return null}}
+function kv(l,v){return '<div class="kv"><span>'+l+'</span><b>'+v+'</b></div>'}
+function check(el,card,meas,lo,hi,fmt){
+  fmt=fmt||(x=>f3(x)+" mm");
+  if(card)card.classList.remove("ok","bad");
+  if(isNaN(meas)){el.className="vd";el.innerHTML="";return}
+  const ok=meas>=lo-1e-9&&meas<=hi+1e-9;
+  el.className="vd "+(ok?"ok":"bad");
+  if(card)card.classList.add(ok?"ok":"bad");
+  el.innerHTML=ok?"✔ U toleranciji<small>do najbliže granice "+fmt(Math.min(meas-lo,hi-meas))+"</small>"
+    :"✘ Izvan tolerancije<small>"+(meas>hi?"iznad gornje":"ispod donje")+" granice za "+fmt(meas>hi?meas-hi:lo-meas)+"</small>";
+}
+function seg(id,cb){
+  const el=$(id),btns=[...el.querySelectorAll("button")];
+  const saved=load("seg."+id);
+  if(saved&&btns.some(b=>b.dataset.m===saved))btns.forEach(b=>b.classList.toggle("on",b.dataset.m===saved));
+  btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.toggle("on",x===b));store("seg."+id,b.dataset.m);cb()}));
+  return ()=>el.querySelector("button.on").dataset.m;
+}
+function bind(ids,fn){ids.forEach(id=>{const e=$(id);const s=load("in."+id);if(s!==null)e.value=s;
+  e.addEventListener("input",()=>{store("in."+id,e.value);fn()})})}
+
+// ---------- skice (SVG) ----------
+const svg=(h,b)=>'<svg class="sk" viewBox="0 0 380 '+h+'" role="img">'+b+'</svg>';
+const L=(x1,y1,x2,y2,c)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" class="'+(c||"ex")+'"/>';
+const X=(x,y,s,c,a,rot)=>'<text x="'+x+'" y="'+y+'" class="'+(c||"tx")+'" text-anchor="'+(a||"middle")+'"'+(rot?' transform="rotate(-90 '+x+' '+y+')"':'')+'>'+s+'</text>';
+function dimH(x1,x2,y,lab,ext1,ext2){return (ext1!=null?L(x1,ext1,x1,y+5):"")+(ext2!=null?L(x2,ext2,x2,y+5):"")+L(x1,y,x2,y,"dm")+X((x1+x2)/2,y-7,lab,"tb")}
+function dimV(x,y1,y2,lab){return L(x,y1,x,y2,"dm")+X(x-7,(y1+y2)/2,lab,"tb","middle",1)}
+
+function sk286(d,H,S,hn,sn){
+  // lijevo: provrt i osovina u presjeku
+  let b='<rect x="20" y="28" width="120" height="42" fill="url(#ht)" stroke="#44474e" stroke-width="1.5"/>'+
+    '<rect x="20" y="130" width="120" height="42" fill="url(#ht)" stroke="#44474e" stroke-width="1.5"/>'+
+    '<rect x="6" y="73" width="162" height="54" fill="#ffe3cc" stroke="#b4500a" stroke-width="1.5"/>'+
+    L(0,100,176,100,"cl")+dimV(156,73,127,"Ø"+fn(d))+
+    X(80,20,"provrt "+hn,"th")+X(80,192,"osovina "+sn,"tsh");
+  // desno: položaj polja tolerancija prema nultoj liniji
+  const v=[H.ES,H.EI,S.es,S.ei,0],mx=Math.max(...v),mn=Math.min(...v),sp=(mx-mn)||1,y=u=>34+(mx-u)/sp*130;
+  const rect=(x,a,c,fill,st)=>{let y1=y(a[0]),y2=y(a[1]);if(y2-y1<3){y2=y1+3}return '<rect x="'+x+'" y="'+y1+'" width="40" height="'+(y2-y1)+'" fill="'+fill+'" stroke="'+st+'" stroke-width="1.5" rx="2"/>'};
+  const labs=(x,a,anc,cls)=>{let y1=y(a[0])+5,y2=y(a[1])+5;if(y2-y1<15){const m=(y1+y2)/2;y1=m-8;y2=m+8}return X(x,y1,sgnu(a[0]),cls,anc)+X(x,y2,sgnu(a[1]),cls,anc)};
+  b+=L(196,y(0),376,y(0),"cl")+'<line x1="196" y1="'+y(0)+'" x2="376" y2="'+y(0)+'" stroke="#1a1c1e" stroke-width="1.2"/>'+
+    rect(238,[H.ES,H.EI],0,"#dbe7ff","#0b57d0")+rect(298,[S.es,S.ei],0,"#ffe3cc","#b4500a")+
+    labs(232,[H.ES,H.EI],"end","th")+labs(344,[S.es,S.ei],"start","tsh")+
+    X(258,22,hn,"th")+X(318,22,sn,"tsh")+X(286,196,"nulta linija = Ø"+fn(d)+" · µm","ts");
+  return svg(205,b);
+}
+function skLin(lab){return svg(170,'<path class="pt" d="M60 40h160v14h80v62h-80v14H60z"/>'+L(40,85,320,85,"cl")+dimH(60,300,152,lab,130,120))}
+function skRad(lab){return svg(190,'<path class="pt" d="M50 40H250A50 50 0 0 1 300 90V130L260 170H50Z"/>'+
+  '<line x1="250" y1="90" x2="284" y2="56" class="dm" style="marker-start:none"/>'+'<circle cx="250" cy="90" r="2.5" fill="#0b57d0"/>'+
+  X(296,40,"R "+lab,"tb","start")+L(300,130,340,130)+L(260,170,260,184)+X(320,182,"skošenje "+lab,"tb","middle"))}
+function skAng(a,lab,legLab){
+  const ang=Math.max(12,Math.min(168,a))*Math.PI/180,vx=a>95?200:70,vy=160,r=60;
+  const ex=vx+150*Math.cos(ang),ey=vy-150*Math.sin(ang),ax=vx+r*Math.cos(ang),ay=vy-r*Math.sin(ang);
+  const mid=ang/2,tx=vx+(r+30)*Math.cos(mid),ty=vy-(r+30)*Math.sin(mid)+5;
+  return svg(190,'<path d="M'+vx+' '+vy+'L'+(vx+150>370?370:vx+150)+' '+vy+'" stroke="#44474e" stroke-width="5" stroke-linecap="round"/>'+
+    '<path d="M'+vx+' '+vy+'L'+ex+' '+ey+'" stroke="#44474e" stroke-width="5" stroke-linecap="round"/>'+
+    '<path d="M'+(vx+r)+' '+vy+'A'+r+' '+r+' 0 0 0 '+ax+' '+ay+'" class="dm"/>'+
+    X(Math.max(60,Math.min(330,tx)),Math.max(18,ty),lab,"tb",tx>300?"end":"middle")+
+    X((vx+ex)/2-22*Math.sin(ang),(vy+ey)/2-22*Math.cos(ang),legLab,"ts","end"))}
+function frame(x,y,sym,val){return '<rect x="'+x+'" y="'+y+'" width="130" height="28" fill="#fff" stroke="#1a1c1e" stroke-width="1.3"/>'+L(x+34,y,x+34,y+28,"")+
+  '<line x1="'+(x+34)+'" y1="'+y+'" x2="'+(x+34)+'" y2="'+(y+28)+'" stroke="#1a1c1e" stroke-width="1.3"/>'+sym+X(x+82,y+19,val,"tx")}
+const SYM_FLAT=(x,y)=>'<path d="M'+(x+8)+' '+(y+19)+'h14l4-10h-14z" fill="none" stroke="#1a1c1e" stroke-width="1.5"/>';
+const SYM_PERP=(x,y)=>'<path d="M'+(x+7)+' '+(y+21)+'h20M'+(x+17)+' '+(y+21)+'v-15" stroke="#1a1c1e" stroke-width="1.5"/>';
+function skGeo(fl,pp){return svg(200,'<path class="pt" d="M40 120h200v40H40z"/><path class="pt" d="M240 60h40v100h-40z"/>'+
+  frame(40,40,SYM_FLAT(40,40),fl)+'<path d="M100 68v52" stroke="#1a1c1e" stroke-width="1.2" marker-end="url(#ar)"/>'+
+  frame(220,8,SYM_PERP(220,8),pp)+'<path d="M300 36v14h-20" stroke="#1a1c1e" stroke-width="1.2" fill="none" marker-end="url(#ar)"/>'+
+  X(140,186,"ravnost","ts")+X(290,186,"okomitost","ts"))}
+// 13920
+const weld=(pts)=>'<path class="wd" d="M'+pts+'z"/>';
+function skFrame(lab){return svg(200,'<rect class="pt" x="50" y="30" width="22" height="130"/><rect class="pt" x="308" y="30" width="22" height="130"/><rect class="pt" x="72" y="30" width="236" height="22"/>'+
+  weld("72 52l12 0l-12 12")+weld("308 52l-12 0l12 12")+
+  '<rect class="pt" x="40" y="160" width="42" height="8"/><rect class="pt" x="298" y="160" width="42" height="8"/>'+
+  dimH(50,330,186,lab,170,170))}
+function skWAng(a,lab,legLab){
+  const ang=Math.max(15,Math.min(165,a))*Math.PI/180,vx=a>95?210:70,vy=150,r=58;
+  const ex=vx+150*Math.cos(ang),ey=vy-150*Math.sin(ang),ax=vx+r*Math.cos(ang),ay=vy-r*Math.sin(ang),mid=ang/2;
+  return svg(190,'<rect class="pt" x="20" y="150" width="340" height="18"/>'+
+    '<path d="M'+vx+' '+vy+'L'+ex+' '+ey+'" stroke="#44474e" stroke-width="18"/><path d="M'+vx+' '+vy+'L'+ex+' '+ey+'" stroke="#e9eef6" stroke-width="15"/>'+
+    weld((vx+10)+" 150l14 0l-10 -12")+
+    '<path d="M'+(vx+r)+' '+vy+'A'+r+' '+r+' 0 0 0 '+ax+' '+ay+'" class="dm"/>'+
+    X(Math.max(60,Math.min(330,vx+(r+34)*Math.cos(mid))),Math.max(18,vy-(r+34)*Math.sin(mid)),lab,"tb")+
+    X((vx+ex)/2-24*Math.sin(ang),(vy+ey)/2-24*Math.cos(ang),legLab,"ts","end"))}
+function skStraight(t,Llab){return svg(170,'<rect class="pt" x="30" y="96" width="320" height="26"/>'+weld("120 96l10 -8l10 8")+weld("250 96l10 -8l10 8")+
+  '<line x1="30" y1="70" x2="350" y2="70" stroke="#0b57d0" stroke-dasharray="6 4"/><line x1="30" y1="92" x2="350" y2="92" stroke="#0b57d0" stroke-dasharray="6 4"/>'+
+  '<path d="M360 50v20M360 112v-20" stroke="#0b57d0" stroke-width="1.3" marker-end="url(#ar)"/>'+X(356,40,"t = "+t,"tb","end")+
+  dimH(30,350,150,Llab,126,126))}
+// navoj
+function skThread(t){
+  const P=60,x0=40,n=5,yc=46,yr=78,typ=t.type,ang=THR.TYPES[typ].angle;
+  let top="M"+x0+" "+yr,bot="M"+x0+" "+(200-yr);
+  for(let i=0;i<n;i++){const a=x0+i*P;
+    if(typ==="Tr"){top+=" L"+(a+16)+" "+yc+" L"+(a+38)+" "+yc+" L"+(a+54)+" "+yr+" L"+(a+P)+" "+yr;bot+=" L"+(a+16)+" "+(200-yc)+" L"+(a+38)+" "+(200-yc)+" L"+(a+54)+" "+(200-yr)+" L"+(a+P)+" "+(200-yr);}
+    else{top+=" L"+(a+P/2)+" "+yc+" L"+(a+P)+" "+yr;bot+=" L"+(a+P/2)+" "+(200-yc)+" L"+(a+P)+" "+(200-yr);}
+  }
+  const xe=x0+n*P;
+  const b='<path class="pt" d="'+top+' L'+xe+' 100 L'+x0+' 100Z"/><path class="pt" d="'+bot+' L'+xe+' 100 L'+x0+' 100Z"/>'+
+    '<rect x="'+x0+'" y="'+yr+'" width="'+(xe-x0)+'" height="'+(200-2*yr)+'" fill="#e9eef6"/>'+L(20,100,xe+20,100,"cl")+
+    dimV(28,yc,200-yc,"d = "+fn(t.d))+dimV(xe+26,yr,200-yr,"jezgra")+
+    L(x0+P/2+(typ==="Tr"?-3:0),yc,x0+P/2,26)+L(x0+P*1.5,yc,x0+P*1.5,26)+dimH(x0+P/2,x0+P*1.5,24,"P = "+fn(t.P))+
+    X(x0+P*3,yc+12,ang+"°","tb");
+  return svg(205,b);
+}
+
+// ---------- navigacija ----------
+const SUB={"286":["Tolerancije","ISO 286 · provrt i osovina"],"2768":["Opće tolerancije","ISO 2768 · obrada"],"13920":["Zavarene konstrukcije","ISO 13920"],"nav":["Navoji","metrički, inčni, cijevni, trapezni"],"ost":["Ostalo","pretvorbe i tablice"]};
+function showTab(t){
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+  document.querySelectorAll(".tab").forEach(s=>s.classList.toggle("on",s.id==="t-"+t));
+  $("ttl").textContent=SUB[t][0];$("sub").textContent=SUB[t][1];store("tab",t);window.scrollTo(0,0);
+}
+document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.t)));
+
+// ================= ISO 286 =================
+const QUICK=["H7","h6","h7","g6","f7","k6","m6","p6","js7","h9","h11","H7/g6"];
+const CH_H=["H6","H7","H8","H9","H11","G7","F8","E9","D10","JS7","K7","M7","N7","P7","S7"];
+const CH_S=["h5","h6","h7","h8","h9","h11","g6","f7","e8","d9","c11","js6","js7","k6","m6","n6","p6","r6","s6","u6"];
+const RECS=[
+  ["H7/h6","Klizno, bez zazora","centriranje, vodilice, dijelovi koji se sklapaju rukom"],
+  ["H7/g6","Klizno s malim zazorom","pokretni dijelovi, klipovi, zatici, kliznici"],
+  ["H8/f7","Okretno","vratila u kliznim ležajevima, umjereni zazor"],
+  ["H9/d9","Labavo okretno","veći zazor, grubi strojevi, transmisije"],
+  ["H11/c11","Vrlo labavo","grubi spojevi, dijelovi koji se lako rastavljaju"],
+  ["H7/k6","Prijelazno","zupčanici i remenice s perom, spojke; montaža čekićem"],
+  ["H7/m6","Prijelazno, čvršće","zatici, prirubnice, čvrsti dosjed uz pero"],
+  ["H7/n6","Čvrsto prijelazno","montaža prešom, čahure"],
+  ["H7/p6","Lagani preklop","utisnute čahure, zupčanici bez pera"],
+  ["H7/s6","Čvrsti preklop","trajni spoj; utiskivanje ili zagrijavanje glavine"],
+  ["h9","Samostalno: vučeni materijal","hladno vučene šipke, svijetli čelik"],
+  ["h11","Samostalno: grubo tokarenje","nefunkcionalni promjeri"],
+  ["js7","Simetrično ±","mjere razmaka, centriranja, provrti za zatike"]
+];
+$("quick").innerHTML=QUICK.map(q=>'<button class="chip" data-q="'+q+'">'+q+'</button>').join("");
+$("chipsH").innerHTML=CH_H.map(q=>'<button class="chip" data-h="'+q+'">'+q+'</button>').join("")+'<button class="chip" data-h="?">drugo…</button>';
+$("chipsS").innerHTML=CH_S.map(q=>'<button class="chip" data-s="'+q+'">'+q+'</button>').join("")+'<button class="chip" data-s="?">drugo…</button>';
+$("recs").innerHTML=RECS.map(r=>'<button class="rec" data-q="'+r[0]+'"><b>'+r[0]+'</b><span><em>'+r[1]+'</em> – '+r[2]+'</span></button>').join("")+
+  '<p class="note">Dodirnite red za izračun. Provrti se najčešće izrađuju u H7 (razvrtavanje), osovine u h6/g6/k6 (fino tokarenje, brušenje).</p>';
+
+function parseTol(t){
+  t=String(t).replace(/\s+/g,"");
+  const m=t.match(/^([a-zA-Z]{1,2})(\d{1,2})(?:\/([a-zA-Z]{1,2})(\d{1,2}))?$/);
+  if(!m)return null;
+  const h={l:m[1].toUpperCase(),g:+m[2]},s=m[3]?{l:m[3].toLowerCase(),g:+m[4]}:{l:m[1].toLowerCase(),g:+m[2]};
+  return {h,s};
+}
+const nm=o=>o.l+o.g;
+function setTol(txt){$("t286").value=txt;store("in.t286",txt);calc286()}
+$("quick").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setTol(b.dataset.q)});
+$("recs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){setTol(b.dataset.q);window.scrollTo({top:0,behavior:"smooth"})}});
+document.querySelectorAll("[data-chg]").forEach(b=>b.addEventListener("click",()=>{const p=$("chg"+b.dataset.chg);p.hidden=!p.hidden;b.textContent=p.hidden?"Promijeni":"Zatvori"}));
+function change(side,val){
+  const cur=parseTol($("t286").value)||{h:{l:"H",g:7},s:{l:"h",g:7}};
+  const p=parseTol(val);if(!p)return;
+  if(side==="H")cur.h=p.h;else cur.s=p.s;
+  const same=cur.h.l.toLowerCase()===cur.s.l&&cur.h.g===cur.s.g;
+  setTol(same?nm(cur.s):nm(cur.h)+"/"+nm(cur.s));
+  $("chg"+side).hidden=true;document.querySelector('[data-chg="'+side+'"]').textContent="Promijeni";
+}
+// "drugo…" otvara upis u polje tolerancije
+$("chipsH").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.h==="?"){other("H")}else change("H",b.dataset.h)});
+$("chipsS").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.s==="?"){other("S")}else change("S",b.dataset.s)});
+function other(side){
+  const cur=parseTol($("t286").value)||{h:{l:"H",g:7},s:{l:"h",g:7}};
+  setTol(nm(cur.h)+"/"+nm(cur.s));
+  const f=$("t286");f.focus();
+  const v=f.value,i=v.indexOf("/");
+  if(side==="H")f.setSelectionRange(0,i);else f.setSelectionRange(i+1,v.length);
+  $("chg"+side).hidden=true;document.querySelector('[data-chg="'+side+'"]').textContent="Promijeni";
+}
+// "20h7" u polju mjere
+$("d286").addEventListener("input",()=>{
+  const m=$("d286").value.match(/^\s*(\d+(?:[.,]\d+)?)\s*([a-zA-Z].*)$/);
+  if(m){$("d286").value=m[1];$("t286").value=m[2].trim();store("in.t286",$("t286").value)}
+  store("in.d286",$("d286").value);calc286();
+});
+$("t286").addEventListener("input",()=>{store("in.t286",$("t286").value);calc286()});
+["mh","ms"].forEach(id=>$(id).addEventListener("input",calc286));
+["d286","t286"].forEach(id=>{const s=load("in."+id);if(s!==null)$(id).value=s});
+
+function calc286(){
+  const d=num($("d286").value),p=parseTol($("t286").value),E=$("err286"),O=$("out286");
+  const fail=m=>{E.style.display="";E.textContent=m;O.style.display="none"};
+  if(!(d>0))return fail("Upišite nazivnu mjeru.");
+  if(d>500)return fail("Tolerancije ISO 286 ovdje su za mjere do 500 mm.");
+  if(!p)return fail("Upišite toleranciju, npr. h7, H7 ili H7/g6.");
+  if(T.HOLE_LETTERS.indexOf(p.h.l)<0)return fail("Polje provrta "+p.h.l+" nije podržano. Podržano: "+T.HOLE_LETTERS.join(", ")+".");
+  if(T.SHAFT_LETTERS.indexOf(p.s.l)<0)return fail("Polje osovine "+p.s.l+" nije podržano. Podržano: "+T.SHAFT_LETTERS.join(", ")+".");
+  const H=T.hole(p.h.l,p.h.g,d),S=T.shaft(p.s.l,p.s.g,d);
+  if(H.err)return fail("Provrt "+nm(p.h)+": "+H.err);
+  if(S.err)return fail("Osovina "+nm(p.s)+": "+S.err);
+  E.style.display="none";O.style.display="";
+  const dn="Ø"+fn(d);
+  $("hN").textContent=dn;$("hC").textContent=nm(p.h);$("hU").textContent=sgn(H.ES);$("hL").textContent=sgn(H.EI);
+  $("hMax").textContent=f3(d+H.ES/1000);$("hMin").textContent=f3(d+H.EI/1000);
+  $("sN").textContent=dn;$("sC").textContent=nm(p.s);$("sU").textContent=sgn(S.es);$("sL").textContent=sgn(S.ei);
+  $("sMax").textContent=f3(d+S.es/1000);$("sMin").textContent=f3(d+S.ei/1000);
+  document.querySelectorAll("#chipsH .chip").forEach(c=>c.classList.toggle("on",c.dataset.h===nm(p.h)));
+  document.querySelectorAll("#chipsS .chip").forEach(c=>c.classList.toggle("on",c.dataset.s===nm(p.s)));
+  document.querySelectorAll("#quick .chip").forEach(c=>c.classList.toggle("on",c.dataset.q.replace(/\s/g,"")===$("t286").value.replace(/\s/g,"")));
+  const mh=num($("mh").value),ms=num($("ms").value);
+  check($("vh"),$("cH"),mh,d+H.EI/1000,d+H.ES/1000);
+  check($("vs"),$("cS"),ms,d+S.ei/1000,d+S.es/1000);
+  // nalijeganje
+  const F=T.fit(d,p.h.l,p.h.g,p.s.l,p.s.g),NM={zazor:"Labavo (zazor)",preklop:"Čvrsto (preklop)",prijelaz:"Prijelazno"};
+  let fl='<b>'+nm(p.h)+'/'+nm(p.s)+'</b><span class="tag '+F.type+'">'+NM[F.type]+'</span><span>';
+  if(F.type==="zazor")fl+="zazor "+f3(F.min/1000)+" – "+f3(F.max/1000)+" mm";
+  else if(F.type==="preklop")fl+="preklop "+f3(-F.max/1000)+" – "+f3(-F.min/1000)+" mm";
+  else fl+="zazor do "+f3(F.max/1000)+" · preklop do "+f3(-F.min/1000)+" mm";
+  fl+='</span>';
+  if(!isNaN(mh)&&!isNaN(ms)){const c=mh-ms;fl+='<span style="width:100%">Stvarno: <b>'+(c>=0?"zazor "+f3(c):"preklop "+f3(-c))+' mm</b></span>'}
+  $("fitLine").innerHTML=fl;
+  $("sk286").innerHTML=sk286(d,H,S,nm(p.h),nm(p.s));
+  const i=T.idx(T.R13,d);
+  let it='<table><tr>'+[5,6,7,8,9,10,11,12,13,14].map(g=>"<th>IT"+g+"</th>").join("")+'</tr><tr>'+[5,6,7,8,9,10,11,12,13,14].map(g=>"<td>"+fn(T.IT[i][g-1])+"</td>").join("")+'</tr></table>';
+  $("moreIn").innerHTML='<div class="kvs">'+
+    kv("Provrt "+nm(p.h)+" – tolerancija",f3(H.it/1000)+" mm")+kv("Osovina "+nm(p.s)+" – tolerancija",f3(S.it/1000)+" mm")+
+    kv("Provrt ES / EI (µm)",sgnu(H.ES)+" / "+sgnu(H.EI))+kv("Osovina es / ei (µm)",sgnu(S.es)+" / "+sgnu(S.ei))+
+    kv("Sredina provrta",f3(d+(H.ES+H.EI)/2000))+kv("Sredina osovine",f3(d+(S.es+S.ei)/2000))+'</div>'+
+    '<p class="note" style="margin:14px 0 6px">Osnovne tolerancije IT za raspon '+T.R13L[i]+' mm (µm):</p><div class="scroll">'+it+'</div>';
+}
+
+// ================= ISO 2768 =================
+function angStr(min){const dg=Math.floor(min/60),mn=min%60;return "±"+dg+"°"+(mn?" "+mn+"′":"")}
+function degFmt(x){const s=x<0?"−":"";x=Math.abs(x);let dg=Math.floor(x+1e-9),mn=Math.round((x-dg)*600)/10;if(mn>=60){dg++;mn-=60}return s+dg+"°"+(mn?" "+fn(mn)+"′":"")}
+function parseAng(v){if(v==null)return NaN;v=String(v).trim().replace(/,/g,".");if(!v)return NaN;const p=v.split(/[\s°'′″"]+/).filter(Boolean).map(Number);if(p.some(isNaN))return NaN;return (p[0]||0)+(p[1]||0)/60+(p[2]||0)/3600}
+const m2768=seg("seg2768",()=>{$("m2768").value="";store("in.m2768","");calc2768()}),k2768=seg("k2768",calc2768),kg2768=seg("kg2768",calc2768);
+function rng(r){return r[1]===Infinity?"> "+r[0]:r[0]+"–"+r[1]}
+function calc2768(){
+  const m=m2768(),k=k2768(),d=num($("d2768").value),R=$("r2768"),geo=m==="geo";
+  $("k2768").style.display=geo?"none":"";$("kn2768").textContent=geo?"H fino · K srednje · L grubo":"f fino · m srednje · c grubo · v vrlo grubo";$("kg2768").style.display=geo?"":"none";
+  $("a2768w").style.display=m==="ang"?"":"none";$("mc2768").style.display=geo?"none":"";
+  $("l2768").textContent=m==="ang"?"Kraći krak kuta (mm)":m==="rad"?"Polumjer / skošenje (mm)":geo?"Duljina elementa (mm)":"Nazivna mjera (mm)";
+  $("m2768").placeholder=m==="ang"?"Izmjereni kut, npr. 89 45 (° ′)":"Izmjereno (mm)";
+  let lo,hi,ang=false,tb="";
+  const bad=t=>{R.innerHTML='<div class="err">'+t+'</div>';$("sk2768").innerHTML="";check($("v2768"),null,NaN)};
+  if(geo){
+    const G=T.I2768_2,kg=kg2768();if(!(d>0))return bad("Upišite duljinu.");
+    const g=tb=>{const i=T.rIdx(tb.r,d);return i<0?"–":fn(tb[kg][i])};
+    R.innerHTML='<div class="kvs">'+kv("Ravnost, pravocrtnost",g(G.flat)+" mm")+kv("Okomitost",g(G.perp)+" mm")+kv("Simetričnost",g(G.sym)+" mm")+kv("Kružno bacanje",fn(G.run[kg])+" mm")+'</div>'+
+      '<p class="note">Okomitost: duljina kraćeg kraka. Simetričnost: duljina kraćeg elementa. Paralelnost = veća od tolerancije mjere ili ravnosti. Oznaka na crtežu npr. ISO 2768-mK.</p>';
+    $("sk2768").innerHTML=skGeo(g(G.flat),g(G.perp));
+    tb='<h2>Tablica ravnosti i pravocrtnosti</h2><div class="scroll"><table><tr><th>Duljina (mm)</th><th>H</th><th>K</th><th>L</th></tr>'+
+      G.flat.r.map((r,i)=>'<tr'+(i===T.rIdx(G.flat.r,d)?' class="hl"':'')+'><td>'+rng(r)+'</td><td>'+G.flat.H[i]+'</td><td>'+G.flat.K[i]+'</td><td>'+G.flat.L[i]+'</td></tr>').join("")+'</table></div>';
+    $("tb2768").innerHTML=tb.replace(/(\d)\.(\d)/g,"$1,$2");return;
+  }
+  if(m==="lin"){
+    const i=T.rIdx(T.I2768_LIN_R,d);
+    if(i<0)return bad(d<0.5?"Ispod 0,5 mm tolerancija se upisuje uz mjeru.":"Mjera izvan opsega norme (0,5–4000 mm).");
+    const t=T.I2768_LIN[k][i];if(t==null)return bad("Za razred "+k+" u rasponu "+rng(T.I2768_LIN_R[i])+" mm nema propisane tolerancije.");
+    lo=d-t;hi=d+t;
+    R.innerHTML='<div class="hero"><b>'+fn(d)+' ±'+fn(t)+'</b><span>ISO 2768-'+k+'</span></div><div class="lim" style="margin-top:6px">max <b>'+f3(hi)+'</b> · min <b>'+f3(lo)+'</b></div>';
+    $("sk2768").innerHTML=skLin(fn(d)+" ±"+fn(t));
+    tb='<h2>Tablica – duljine</h2><div class="scroll"><table><tr><th>Raspon (mm)</th><th>f</th><th>m</th><th>c</th><th>v</th></tr>'+
+      T.I2768_LIN_R.map((r,j)=>'<tr'+(j===i?' class="hl"':'')+'><td>'+rng(r)+'</td>'+["f","m","c","v"].map(c=>"<td>"+(T.I2768_LIN[c][j]==null?"–":"±"+fn(T.I2768_LIN[c][j]))+"</td>").join("")+'</tr>').join("")+'</table></div>';
+  }else if(m==="rad"){
+    const j=T.rIdx(T.I2768_RAD_R,d);if(j<0)return bad("Ispod 0,5 mm tolerancija se upisuje uz mjeru.");
+    const t=T.I2768_RAD[k][j];lo=d-t;hi=d+t;
+    R.innerHTML='<div class="hero"><b>'+fn(d)+' ±'+fn(t)+'</b><span>polumjer / skošenje · ISO 2768-'+k+'</span></div><div class="lim" style="margin-top:6px">max <b>'+f3(hi)+'</b> · min <b>'+f3(lo)+'</b></div>';
+    $("sk2768").innerHTML=skRad(fn(d)+" ±"+fn(t));
+    tb='<h2>Tablica – polumjeri i skošenja</h2><div class="scroll"><table><tr><th>Raspon (mm)</th><th>f, m</th><th>c, v</th></tr>'+
+      T.I2768_RAD_R.map((r,i)=>'<tr'+(i===j?' class="hl"':'')+'><td>'+rng(r)+'</td><td>±'+fn(T.I2768_RAD.m[i])+'</td><td>±'+fn(T.I2768_RAD.c[i])+'</td></tr>').join("")+'</table></div>';
+  }else{
+    const a=num($("a2768").value),j=T.rIdx(T.I2768_ANG_R,d);ang=true;
+    if(j<0||isNaN(a))return bad("Upišite duljinu kraćeg kraka i nazivni kut.");
+    const mins=T.I2768_ANG[k][j];lo=a-mins/60;hi=a+mins/60;
+    R.innerHTML='<div class="hero"><b>'+fn(a)+'° '+angStr(mins)+'</b><span>ISO 2768-'+k+'</span></div><div class="lim" style="margin-top:6px">max <b>'+degFmt(hi)+'</b> · min <b>'+degFmt(lo)+'</b> · ≈ ±'+fx(Math.tan(mins/60*Math.PI/180)*100,2)+' mm na 100 mm</div>';
+    $("sk2768").innerHTML=skAng(a,fn(a)+"° "+angStr(mins),"L = "+fn(d));
+    tb='<h2>Tablica – kutovi (kraći krak)</h2><div class="scroll"><table><tr><th>Krak (mm)</th><th>f, m</th><th>c</th><th>v</th></tr>'+
+      T.I2768_ANG_R.map((r,i)=>'<tr'+(i===j?' class="hl"':'')+'><td>'+(r[1]===Infinity?"> "+r[0]:"do "+r[1])+'</td><td>'+angStr(T.I2768_ANG.m[i])+'</td><td>'+angStr(T.I2768_ANG.c[i])+'</td><td>'+angStr(T.I2768_ANG.v[i])+'</td></tr>').join("")+'</table></div>';
+  }
+  $("tb2768").innerHTML=tb;
+  if(ang)check($("v2768"),$("mc2768"),parseAng($("m2768").value),lo,hi,degFmt);
+  else check($("v2768"),$("mc2768"),num($("m2768").value),lo,hi);
+}
+bind(["d2768","a2768","m2768"],calc2768);
+
+// ================= ISO 13920 =================
+const m13920=seg("seg13920",()=>{$("m13920").value="";store("in.m13920","");calc13920()}),k13920=seg("k13920",calc13920),kg13920=seg("kg13920",calc13920);
+function calc13920(){
+  const m=m13920(),d=num($("d13920").value),R=$("r13920"),geo=m==="geo";
+  $("k13920").style.display=geo?"none":"";$("kg13920").style.display=geo?"":"none";
+  $("a13920w").style.display=m==="ang"?"":"none";$("mc13920").style.display=geo?"none":"";
+  $("l13920").textContent=m==="ang"?"Kraći krak kuta (mm)":geo?"Duljina elementa (mm)":"Nazivna mjera (mm)";
+  $("m13920").placeholder=m==="ang"?"Izmjereni kut, npr. 89 45 (° ′)":"Izmjereno (mm)";
+  const bad=t=>{R.innerHTML='<div class="err">'+t+'</div>';$("sk13920").innerHTML="";$("tb13920").innerHTML="";check($("v13920"),null,NaN)};
+  if(m==="lin"){
+    const k=k13920(),i=T.rIdx(T.I13920_LIN_R,d);if(i<0)return bad("Norma pokriva mjere od 2 mm naviše.");
+    const t=T.I13920_LIN[k][i];
+    R.innerHTML='<div class="hero"><b>'+fn(d)+' ±'+t+'</b><span>ISO 13920-'+k+'</span></div><div class="lim" style="margin-top:6px">max <b>'+fn(d+t)+'</b> · min <b>'+fn(d-t)+'</b></div>';
+    $("sk13920").innerHTML=skFrame(fn(d)+" ±"+t);
+    $("tb13920").innerHTML='<h2>Tablica – duljine (mm)</h2><div class="scroll"><table><tr><th>Raspon</th><th>A</th><th>B</th><th>C</th><th>D</th></tr>'+
+      T.I13920_LIN_R.map((r,j)=>'<tr'+(j===i?' class="hl"':'')+'><td>'+rng(r)+'</td>'+["A","B","C","D"].map(c=>"<td>±"+T.I13920_LIN[c][j]+"</td>").join("")+'</tr>').join("")+'</table></div>';
+    check($("v13920"),$("mc13920"),num($("m13920").value),d-t,d+t,x=>fx(x,1)+" mm");
+  }else if(m==="ang"){
+    const k=k13920(),a=num($("a13920").value),j=T.rIdx(T.I13920_ANG_R,d);
+    if(j<0||isNaN(a))return bad("Upišite duljinu kraćeg kraka i nazivni kut.");
+    const mins=T.I13920_ANG[k][j],mpm=T.I13920_ANG_MM[k][j];
+    R.innerHTML='<div class="hero"><b>'+fn(a)+'° '+angStr(mins)+'</b><span>ISO 13920-'+k+'</span></div><div class="lim" style="margin-top:6px">±'+fn(mpm)+' mm/m · na kraku '+fn(d)+' mm: <b>±'+fx(mpm*d/1000,1)+' mm</b></div>';
+    $("sk13920").innerHTML=skWAng(a,fn(a)+"° "+angStr(mins),"L = "+fn(d));
+    $("tb13920").innerHTML='<h2>Tablica – kutovi</h2><div class="scroll"><table><tr><th>Krak (mm)</th><th>A</th><th>B</th><th>C</th><th>D</th></tr>'+
+      T.I13920_ANG_R.map((r,i)=>'<tr'+(i===j?' class="hl"':'')+'><td>'+(r[1]===Infinity?"> "+r[0]:i===0?"do "+r[1]:rng(r))+'</td>'+["A","B","C","D"].map(c=>"<td>"+angStr(T.I13920_ANG[c][i])+"</td>").join("")+'</tr>').join("")+'</table></div>';
+    check($("v13920"),$("mc13920"),parseAng($("m13920").value),a-mins/60,a+mins/60,degFmt);
+  }else{
+    const kg=kg13920(),i=T.rIdx(T.I13920_GEO_R,d);if(i<0)return bad("Tablica počinje od 30 mm.");
+    const t=T.I13920_GEO[kg][i];
+    R.innerHTML='<div class="hero"><b>t = '+fn(t)+' mm</b><span>ravnost, pravocrtnost, paralelnost · ISO 13920-'+kg+'</span></div>';
+    $("sk13920").innerHTML=skStraight(fn(t),"L = "+fn(d));
+    $("tb13920").innerHTML='<h2>Tablica – ravnost / paralelnost (mm)</h2><div class="scroll"><table><tr><th>Raspon</th><th>E</th><th>F</th><th>G</th><th>H</th></tr>'+
+      T.I13920_GEO_R.map((r,j)=>'<tr'+(j===i?' class="hl"':'')+'><td>'+rng(r)+'</td>'+["E","F","G","H"].map(c=>"<td>"+fn(T.I13920_GEO[c][j])+"</td>").join("")+'</tr>').join("")+'</table></div>'+
+      '<p class="note">Oznaka na crtežu npr. ISO 13920-BF (B za duljine i kutove, F za ravnost).</p>';
+  }
+}
+bind(["d13920","a13920","m13920"],calc13920);
+
+// ================= Navoji =================
+const TT=THR.TYPES;let thType=load("thType")||"M";if(!TT[thType])thType="M";
+$("thType").innerHTML=Object.keys(TT).map(k=>'<button class="chip" data-k="'+k+'">'+TT[k].label+'</button>').join("");
+$("thType").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;thType=b.dataset.k;store("thType",thType);fillThr();calcNav()});
+function fillThr(){
+  document.querySelectorAll("#thType .chip").forEach(c=>c.classList.toggle("on",c.dataset.k===thType));
+  const items=THR.list.filter(t=>t.type===thType&&!t.fine);
+  const saved=load("thr."+thType);
+  $("thr").innerHTML=items.map(t=>'<option value="'+t.name+'">'+t.name+'</option>').join("");
+  $("thr").value=saved&&items.some(t=>t.name===saved)?saved:(thType==="M"?"M10":(items.find(t=>/(^| )1\/2/.test(t.name))||items[Math.min(4,items.length-1)]).name);
+  fillPitch();
+}
+function fillPitch(){
+  const base=THR.list.find(t=>t.name===$("thr").value);
+  if(thType!=="M"){$("thpW").style.display="none";return}
+  $("thpW").style.display="";
+  const opts=THR.list.filter(t=>t.type==="M"&&t.d===base.d);
+  $("thp").innerHTML=opts.map(t=>'<option value="'+t.name+'">'+fn(t.P)+(t.fine?" fini":" normalni")+'</option>').join("");
+}
+function cur(){return THR.list.find(t=>t.name===(thType==="M"?$("thp").value:$("thr").value))}
+function calcNav(){
+  const t=cur();if(!t)return;
+  let h='<div class="hero"><b>'+t.name+'</b><span>'+(t.tpi?t.tpi+" navoja/inč · ":"")+'P = '+fn(t.P)+' mm</span></div>';
+  h+='<div class="kvs" style="margin-top:12px">'+kv(t.type==="Tr"?"Svrdlo / jezgra matice":"Svrdlo za ureznicu","Ø "+fn(t.drill)+" mm")+kv("Vanjski promjer d",f3(t.d)+" mm");
+  THR.geo(t).forEach(g=>{h+=kv(g[0],g[1]==null?"1:16 (1°47′)":f3(g[1])+" mm")});
+  if(t.clr)h+=kv("Provrt za vijak (fini/sr./grubi)",fn(t.clr[0])+" / "+fn(t.clr[1])+" / "+fn(t.clr[2]));
+  if(t.sw)h+=kv("Ključ matice (ISO 4032)","SW "+fn(t.sw));
+  h+='</div><p class="note">'+TT[t.type].desc+'</p>';
+  $("rnav").innerHTML=h;$("sknav").innerHTML=skThread(t);
+}
+$("thr").addEventListener("change",()=>{store("thr."+thType,$("thr").value);fillPitch();calcNav()});
+$("thp").addEventListener("change",calcNav);
+fillThr();calcNav();
+function calcId(){
+  const d=num($("idD").value),p=num($("idP").value),o=$("idOut");
+  if(!(d>0)){o.innerHTML="";return}
+  const r=THR.identify(d,p>0&&p<=6?p:0,p>6?p:0);
+  o.innerHTML=r.length?r.map(x=>'<div class="it"><b>'+x.t.name+'</b><span>Ø'+fn(Math.round(x.t.d*100)/100)+' · P '+fn(x.t.P)+(x.t.tpi?" ("+x.t.tpi+" TPI)":"")+'</span></div>').join(""):'<p class="note">Nema podudaranja. Provjerite mjeru i korak.</p>';
+}
+bind(["idD","idP"],calcId);
+
+// ================= Ostalo =================
+function parseInch(v){v=String(v).trim().replace(",",".");const m=v.match(/^(\d+(?:\.\d+)?)?\s*(?:(\d+)\s*\/\s*(\d+))?$/);if(!v||!m||(!m[1]&&!m[2]))return NaN;return (m[1]?+m[1]:0)+(m[2]?m[2]/m[3]:0)}
+$("inch").addEventListener("input",()=>{const x=parseInch($("inch").value);$("mm").value=isNaN(x)?"":fn(x*25.4)});
+$("mm").addEventListener("input",()=>{const x=num($("mm").value);$("inch").value=isNaN(x)?"":fn(x/25.4)});
+$("dec").addEventListener("input",()=>{const x=num($("dec").value);if(isNaN(x)){$("dms").value="";return}const s=Math.round(Math.abs(x)*3600);$("dms").value=(x<0?"-":"")+Math.floor(s/3600)+" "+Math.floor(s%3600/60)+" "+s%60});
+$("dms").addEventListener("input",()=>{const x=parseAng($("dms").value);$("dec").value=isNaN(x)?"":fn(x)});
+const OBR={N12:"plinsko rezanje",N11:"grubo tokarenje",N10:"grubo glodanje",N9:"tokarenje, glodanje",N8:"fino tokarenje",N7:"razvrtavanje",N6:"brušenje",N5:"fino brušenje",N4:"honanje",N3:"lepanje",N2:"poliranje",N1:"superfiniš"};
+$("raTbl").innerHTML='<table><tr><th>N</th><th>Ra (µm)</th><th style="text-align:left">Tipično</th></tr>'+T.RA_N.map(r=>'<tr><td>'+r[0]+'</td><td>'+fn(r[1])+'</td><td style="text-align:left">'+OBR[r[0]]+'</td></tr>').join("")+'</table>';
+$("ver").textContent=VERSION;
+
+// ---------- start ----------
+calc286();calc2768();calc13920();calcId();
+const tb=load("tab");if(tb&&SUB[tb])showTab(tb);
+if("serviceWorker" in navigator&&!window.Capacitor&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+</script>
+</body>
+</html>
