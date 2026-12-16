@@ -9,7 +9,11 @@
 <title>Toolbox</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Toolbox">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 /* Material 3 (Android), svijetla tema. Boje: primarna plava, provrt plavo, osovina narančasto. */
 :root{color-scheme:light;
@@ -129,6 +133,7 @@ tr.hl td{background:var(--pc);color:var(--opc);font-weight:700}
 
 <main>
 <!-- ================= ISO 286 ================= -->
+<div class="card" id="iosHint" hidden style="background:var(--pc);color:var(--opc)"><div style="display:flex;gap:10px;align-items:flex-start"><div style="flex:1"><b>Instalirajte Toolbox na iPhone</b><br><span style="font-size:14px">U Safariju dodirnite <b>Dijeli</b> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px"><path d="M12 3v12M7 8l5-5 5 5M5 12v8h14v-8"/></svg> pa <b>Dodaj na početni zaslon</b>. Aplikacija tada radi bez interneta.</span></div><button class="tonal" id="iosX" aria-label="Zatvori">✕</button></div></div>
 <section class="tab on" id="t-286">
   <div class="card">
     <div class="grid2">
@@ -593,7 +598,7 @@ var THR = (function () {
 </script>
 <script>
 {
-const VERSION="2.0.0 (04.12.2026.)";
+const VERSION="2.1.0 (16.12.2026.)";
 const $=id=>document.getElementById(id);
 const T=TOL;
 
@@ -968,6 +973,12 @@ $("dms").addEventListener("input",()=>{const x=parseAng($("dms").value);$("dec")
 const OBR={N12:"plinsko rezanje",N11:"grubo tokarenje",N10:"grubo glodanje",N9:"tokarenje, glodanje",N8:"fino tokarenje",N7:"razvrtavanje",N6:"brušenje",N5:"fino brušenje",N4:"honanje",N3:"lepanje",N2:"poliranje",N1:"superfiniš"};
 $("raTbl").innerHTML='<table><tr><th>N</th><th>Ra (µm)</th><th style="text-align:left">Tipično</th></tr>'+T.RA_N.map(r=>'<tr><td>'+r[0]+'</td><td>'+fn(r[1])+'</td><td style="text-align:left">'+OBR[r[0]]+'</td></tr>').join("")+'</table>';
 $("ver").textContent=VERSION;
+
+// ---------- iPhone: uputa za dodavanje na početni zaslon ----------
+{const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+ const standalone=window.navigator.standalone||window.matchMedia("(display-mode: standalone)").matches;
+ if(ios&&!standalone&&!window.Capacitor&&location.protocol.startsWith("http")&&load("iosX")!=="1"){$("iosHint").hidden=false}
+ $("iosX").addEventListener("click",()=>{$("iosHint").hidden=true;store("iosX","1")});}
 
 // ---------- start ----------
 calc286();calc2768();calc13920();calcId();

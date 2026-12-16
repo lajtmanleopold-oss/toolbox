@@ -18,7 +18,7 @@ def round_mask(im):
 
 # web
 icons = root / "www/icons"; icons.mkdir(parents=True, exist_ok=True)
-draw(192).save(icons / "icon-192.png"); draw(512).save(icons / "icon-512.png"); draw(512, 0.8).save(icons / "icon-maskable-512.png")
+draw(192).save(icons / "icon-192.png"); draw(512).save(icons / "icon-512.png"); draw(512, 0.8).save(icons / "icon-maskable-512.png"); draw(180).convert("RGB").save(icons / "apple-touch-icon.png")
 
 res = root / "android/app/src/main/res"
 if "--android" in sys.argv and res.exists():

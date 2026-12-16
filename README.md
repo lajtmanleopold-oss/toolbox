@@ -14,6 +14,16 @@ Mobilna aplikacija za proizvodnju i kontrolu. Radi bez interneta.
 2. Otvorite preuzetu datoteku. Ako Android pita, dopustite instalaciju iz tog izvora (preglednik ili Datoteke).
 3. Za novu verziju samo preuzmite i instalirajte novi APK. Postojeća aplikacija se nadograđuje.
 
+## Instalacija na iPhone / iPad
+
+1. U Safariju otvorite https://lajtmanleopold-oss.github.io/toolbox/
+2. Dodirnite **Dijeli** (kvadrat sa strelicom) → **Dodaj na početni zaslon** → **Dodaj**.
+3. Ikona Toolbox pojavi se na početnom zaslonu. Aplikacija se otvara preko cijelog zaslona i radi bez interneta.
+
+Nove verzije se preuzimaju same kod sljedećeg otvaranja uz internet.
+
+Za web adresu treba jednom uključiti GitHub Pages: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+
 ## Kako nastaje APK
 
 Svaka promjena na grani `main` pokreće `.github/workflows/android.yml`. GitHub tada:
